@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Faculty{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ user.full_name }}</h1>
+
+<div class="stats">
+  <div class="stat"><span>{{ slots|length }}</span>Total slots</div>
+  <div class="stat"><span>{{ booked }}</span>Booked</div>
+  <div class="stat"><span>{{ slots|length - booked }}</span>Free</div>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><h2>Add an office-hour slot</h2></div>
+  <form method="post" action="{{ url_for('add_slot') }}" class="add-slot">
+    <label>Date <input type="date" name="slot_date" min="{{ today }}" required></label>
+    <label>From <input type="time" name="start_time" required></label>
+    <label>To <input type="time" name="end_time" required></label>
+    <label class="wide">Location <input name="location" placeholder="Building 4 - Office 112" required></label>
+    <button class="btn primary" type="submit">Add slot</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>My schedule</h2></div>
+  {% if slots %}
+  <table class="table">
+    <thead><tr><th>Date</th><th>Time</th><th>Location</th><th>Status</th><th>Student / reason</th><th></th></tr></thead>
+    <tbody>
+    {% for s in slots %}
+      <tr>
+        <td>{{ s.slot_date|nice_date }}</td>
+        <td>{{ s.start_time }} – {{ s.end_time }}</td>
+        <td>{{ s.location }}</td>
+        <td>{% if s.student_name %}<span class="pill booked">Booked</span>{% else %}<span class="pill free">Free</span>{% endif %}</td>
+        <td>{% if s.student_name %}<strong>{{ s.student_name }}</strong><br><span class="muted">{{ s.reason }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_slot', slot_id=s.id) }}" onsubmit="return confirm('Delete this slot?')">
+            <button class="btn ghost small" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">You have not added any slots yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

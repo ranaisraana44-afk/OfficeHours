@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="auth">
+  <div class="auth-intro">
+    <h1>Book office hours<br>without the waiting line.</h1>
+    <p>See when your instructors are free, reserve a time slot in seconds, and keep all your academic appointments in one place.</p>
+  </div>
+  <form class="card" method="post">
+    <h2>Log in</h2>
+    <label>University email
+      <input type="email" name="email" placeholder="name@uqu.edu.sa" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" required>
+    </label>
+    <button class="btn primary" type="submit">Log in</button>
+    <p class="muted">No account? <a href="{{ url_for('register') }}">Create one</a></p>
+    <p class="hint">Demo: faisal@uqu.edu.sa (student) · ahmed@uqu.edu.sa (faculty) · password 123456</p>
+  </form>
+</section>
+{% endblock %}

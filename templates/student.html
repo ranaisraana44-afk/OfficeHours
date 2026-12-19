@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Student{% endblock %}
+{% block content %}
+<h1 class="page-title">Hello, {{ user.full_name.split()[0] }}</h1>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>My appointments <span class="count">{{ my_bookings|length }}</span></h2>
+  </div>
+  {% if my_bookings %}
+  <div class="grid">
+    {% for b in my_bookings %}
+    <article class="slot booked">
+      <div class="when">{{ b.slot_date|nice_date }}<strong>{{ b.start_time }} – {{ b.end_time }}</strong></div>
+      <div class="who-row">{{ b.faculty_name }}</div>
+      <div class="where">{{ b.location }}</div>
+      <div class="reason">“{{ b.reason }}”</div>
+      <form method="post" action="{{ url_for('cancel_booking', booking_id=b.booking_id) }}">
+        <button class="btn danger small" type="submit">Cancel</button>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">You have no appointments yet. Pick a slot below.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Available slots <span class="count">{{ available|length }}</span></h2>
+    <form method="get" class="filter">
+      <select name="faculty" onchange="this.form.submit()">
+        <option value="">All faculty members</option>
+        {% for f in faculty %}
+        <option value="{{ f.id }}" {% if faculty_filter == f.id %}selected{% endif %}>{{ f.full_name }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+  {% if available %}
+  <div class="grid">
+    {% for s in available %}
+    <article class="slot">
+      <div class="when">{{ s.slot_date|nice_date }}<strong>{{ s.start_time }} – {{ s.end_time }}</strong></div>
+      <div class="who-row">{{ s.faculty_name }} <span class="muted">· {{ s.department }}</span></div>
+      <div class="where">{{ s.location }}</div>
+      <form method="post" action="{{ url_for('book_slot', slot_id=s.id) }}" class="book">
+        <input name="reason" placeholder="Reason for visit" required>
+        <button class="btn primary small" type="submit">Book</button>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">No free slots right now. Check again later.</p>
+  {% endif %}
+</section>
+{% endblock %}

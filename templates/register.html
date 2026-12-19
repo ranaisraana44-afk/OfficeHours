@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth">
+  <div class="auth-intro">
+    <h1>Create your account</h1>
+    <p>Students book appointments. Faculty members publish their office-hour slots and see who is coming.</p>
+  </div>
+  <form class="card" method="post">
+    <h2>Register</h2>
+    <label>Full name <input name="full_name" required></label>
+    <label>University email <input type="email" name="email" placeholder="name@uqu.edu.sa" required></label>
+    <label>Password <input type="password" name="password" minlength="6" required></label>
+    <label>Department <input name="department" placeholder="e.g. Computer Science"></label>
+    <div class="roles">
+      <label class="radio"><input type="radio" name="role" value="student" checked> Student</label>
+      <label class="radio"><input type="radio" name="role" value="faculty"> Faculty member</label>
+    </div>
+    <button class="btn primary" type="submit">Create account</button>
+    <p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  </form>
+</section>
+{% endblock %}
